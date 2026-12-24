@@ -11,4 +11,5 @@ jobs:
         shell: bash
         env:
           UNIQUE_STRING: ${{ secrets.NETLIFY_BUILD_HOOK_UNIQUE_STRING }}
-        run: curl -X POST -d {} https://api.netlify.com/build_hooks/$UNIQUE_STRING
+        run: curl --fail -X POST -d '{}' "https://api.netlify.com/build_hooks/$UNIQUE_STRING"
+
